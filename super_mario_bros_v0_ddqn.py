@@ -13,7 +13,7 @@ import keras
 from keras.models import Sequential, clone_model
 from keras.layers import Conv2D, Dense, Flatten
 from keras.optimizers import Adam
-from wrappers import wrap_nes
+from wrappers import show_frame, wrap_nes
 
 
 class ReplyBuffer:
@@ -62,7 +62,7 @@ class Agent:
         model.add(Flatten())
         model.add(Dense(512, activation='elu', kernel_initializer='random_uniform'))
         model.add(Dense(self.action_size, activation='softmax'))
-        model.compile(loss='mse', optimizer=Adam(lr=self.learning_rate))
+        model.compile(loss='mse', optimizer=Adam(learning_rate=self.learning_rate))
         return model
 
     def update_target_network(self):
@@ -76,7 +76,7 @@ class Agent:
         if random.uniform(0, 1) < self.epsilon:
             return random.randrange(self.action_size)
         else:
-            return np.argmax(self.model.predict(state)[0])
+            return np.argmax(self.model.predict(state, verbose=0)[0])
 
     def experience_reply(self):
         if self.batch_size > len(self.memory):
@@ -93,7 +93,7 @@ class Agent:
         done_sample = np.array([self.memory.done[i] for i in indices])
 
         # Batch prediction to save speed
-        target = self.model.predict(state_sample)
+        target = self.model.predict(state_sample, verbose=0)
         target_next = self.target_model(next_state_sample)
 
         for i in range(self.batch_size):
@@ -155,7 +155,7 @@ if __name__ == "__main__":
 
         for episode_step in range(num_episode_steps):
             # Renders the screen after new environment observation
-            env.render(mode="human")
+            show_frame(env)
 
             # Gets a new action
             action = agent.act(state)

@@ -1,0 +1,7 @@
+tensorflow==2.15.1
+numpy==1.26.4
+opencv-python==4.10.0.84
+gym==0.17.2
+gym-super-mario-bros==7.4.0
+nes-py==8.2.1
+setuptools<70

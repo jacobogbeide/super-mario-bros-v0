@@ -204,6 +204,20 @@ class CustomReward(gym.Wrapper):
         return state, reward / 10.0, done, info
 
 
+def show_frame(env, scale=3):
+    """
+    Draw the current game screen in a live window.
+    Uses OpenCV because the pyglet version gym requires does not work on recent macOS.
+
+    :param env: (Gym Environment) the environment to draw
+    :param scale: (int) how many times larger than the 256x240 NES screen to draw
+    """
+    frame = cv2.cvtColor(env.render(mode="rgb_array"), cv2.COLOR_RGB2BGR)
+    frame = cv2.resize(frame, None, fx=scale, fy=scale, interpolation=cv2.INTER_NEAREST)
+    cv2.imshow("Super Mario Bros", frame)
+    cv2.waitKey(1)
+
+
 def wrap_nes(env_id, action_space):
     """
     Configure environment for NES.

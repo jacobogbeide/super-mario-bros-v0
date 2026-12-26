@@ -24,6 +24,14 @@ You can install the required Python packages using the following command:
 You can run the script using the following command: 
 - `pipenv run python super_mario_bros_v0_ddqn.py`
 
+## How to run it on a Mac
+Needs macOS 13 or later, the Xcode command line tools (`xcode-select --install`) and [uv](https://docs.astral.sh/uv/). A GPU is not needed.
+- `uv venv --python 3.11 .venv`
+- `uv pip install -r requirements-mac.txt`
+- `.venv/bin/python super_mario_bros_v0_ddqn.py`
+
+A game window opens and shows the agent training live. Press Ctrl+C in the terminal to stop.
+
 # Note for developers
 - you are responsible to update the default values of the hyperparameters
 - research will continue once I get better hardware
